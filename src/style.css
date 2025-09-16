@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* Um gradiente suave e romântico */
+    background: linear-gradient(135deg, #fce3ec, #ffc8dd);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Essencial para a animação não criar barras de rolagem */
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9); /* Fundo um pouco transparente */
+    padding: 30px 40px; /* << ALTERADO: Menos espaço interno vertical */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px; /* << ALTERADO: Largura máxima um pouco menor */
+    z-index: 10; /* Garante que o cartão fique na frente das flores */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 0 15px; /* Adiciona uma pequena margem nas laterais em telas muito pequenas */
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #d63384; /* Tom de rosa escuro */
+    font-size: 3em;
+    margin-top: 0;
+}
+
+.mensagem {
+    font-size: 1em; /* << ALTERADO: Tamanho da fonte um pouco menor */
+    color: #555;
+    line-height: 1.6;
+}
+
+.coracao {
+    font-size: 2.5em;
+    color: #d63384;
+    margin-top: 15px; /* << ALTERADO: Espaço acima do coração um pouco menor */
+    animation: pulse 1.5s infinite;
+}
+
+/* Animação do coração pulsando */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Estilo e Animação das Flores */
+.flower-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fica atrás do cartão */
+}
+
+.flower {
+    position: absolute;
+    bottom: -50px; /* Começa fora da tela, na parte de baixo */
+    font-size: 2rem;
+    opacity: 0.7;
+    /* A mágica acontece aqui! */
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh); /* Move a flor para cima, para fora da tela */
+        opacity: 0;
+    }
+}
